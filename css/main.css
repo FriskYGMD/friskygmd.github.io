@@ -93,7 +93,7 @@ input[type="checkbox"] {
 }
 
 /* Intermediate desktop and tablet header layout */
-@media (max-width: 1200px) {
+@media (max-width: 1365px) {
     header {
         box-sizing: border-box;
         height: auto;
