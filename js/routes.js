@@ -4,12 +4,14 @@ import Roulette from './pages/Roulette.js';
 import About from './pages/About.js';
 import Rules from './pages/Rules.js';
 import Submit from './pages/Submit.js';
+import Admin from './pages/Admin.js';
 
 export default [
     { path: '/', component: List },
     { path: '/about', component: About },
     { path: '/rules', component: Rules },
     { path: '/submit', component: Submit },
+    { path: '/admin', component: Admin },
     { path: '/leaderboard', component: Leaderboard },
     { path: '/roulette', component: Roulette },
 ];
