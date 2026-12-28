@@ -95,14 +95,67 @@ input[type="checkbox"] {
     margin: 0;
 }
 
-
 /* 101 Challenges responsive layout */
 @media (max-width: 900px) {
     body { min-height: 100%; height: auto; }
-    header { height: auto; min-height: 4rem; padding: 0.75rem 1rem; flex-wrap: wrap; gap: 0.75rem; }
-    header .logo { justify-self: auto; }
-    header .nav { width: 100%; min-width: 0; }
-    main { height: auto; min-height: 0; flex: 1 0 auto; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; gap: 0; }
+    header {
+        box-sizing: border-box;
+        height: auto;
+        min-height: 4rem;
+        padding: 0.75rem 1rem;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.5rem;
+    }
+    header .logo {
+        width: 100%;
+        justify-self: auto;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 0.5rem;
+        min-width: 0;
+    }
+    header .logo h2 {
+        min-width: 0;
+        font-size: clamp(1.45rem, 6.2vw, 2.2rem);
+        line-height: 1.15;
+    }
+    header .logo p {
+        flex: 0 0 auto;
+        font-size: clamp(0.8rem, 3.5vw, 1rem);
+    }
+    header .nav {
+        flex: none;
+        width: 100%;
+        min-width: 0;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.25rem 0.65rem;
+    }
+    header .nav .nav__tab {
+        min-height: 2.5rem;
+        padding: 0.25rem 0.35rem;
+        white-space: nowrap;
+    }
+    header .nav .nav__actions {
+        flex: 1 1 auto;
+        min-width: 0;
+        justify-content: flex-start;
+    }
+    header .nav .nav__actions .nav__cta {
+        margin-left: 0.25rem;
+        padding: 0.65rem;
+    }
+    main {
+        height: auto;
+        min-height: 0;
+        flex: 1 0 auto;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto;
+        gap: 0;
+    }
     main > div { overflow: visible; }
     .spinner { min-height: 50vh; }
 }
