@@ -1,4 +1,4 @@
-import routes from './routes.js';
+import routes from './routes.js?v=20261228-3';
 
 export const store = Vue.reactive({
     dark: JSON.parse(localStorage.getItem('dark')) || false,
