@@ -11,6 +11,7 @@ export default {
         busy: false,
         message: '',
         error: '',
+        unauthorized: false,
     }),
     async mounted() {
         const query = window.location.hash.split('?')[1] || '';
@@ -39,6 +40,7 @@ export default {
             return data;
         },
         login() {
+            this.unauthorized = false;
             window.location.href = API + '/auth/login';
         },
         logout() {
@@ -60,8 +62,18 @@ export default {
                 ]);
                 this.records = pending.records || [];
             } catch (error) {
-                this.error = error.message;
-                if (error.message.includes('Sign in') || error.message.includes('authorized')) this.logout();
+                const denied = /authori[sz]ed|forbidden|access denied|not allowed/i.test(error.message);
+                if (denied) {
+                    sessionStorage.removeItem('101c_mod_session');
+                    this.token = '';
+                    this.me = null;
+                    this.records = [];
+                    this.moderators = [];
+                    this.unauthorized = true;
+                    this.error = '';
+                } else {
+                    this.error = error.message;
+                }
             }
         },
         async loadModerators() {
@@ -122,6 +134,12 @@ export default {
                 <p v-if="message" class="notice-panel">{{ message }}</p>
                 <p v-if="error" class="notice-panel">{{ error }}</p>
                 <div v-if="loading" class="info-panel">Loading moderator panel…</div>
+                <div v-else-if="unauthorized" class="info-panel">
+                    <h2>Cannot log in to the mod panel</h2>
+                    <p>This GitHub account has not been authorized to access 101 Challenges moderation.</p>
+                    <p>Ask the site owner to add your exact GitHub username to the authorized moderators list. If you have another authorized account, sign in with that account instead.</p>
+                    <button class="info-button" @click="login">Try another GitHub account</button>
+                </div>
                 <div v-else-if="!token" class="info-panel">
                     <h2>Staff sign-in</h2>
                     <p>Only GitHub accounts authorized by the site owner can enter the moderator panel.</p>
