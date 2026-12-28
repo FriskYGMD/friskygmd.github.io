@@ -30,6 +30,10 @@ The layout adapts for phones, tablets, and desktop screens. The current list dat
 
 Challenge entries are stored as JSON files in `data/`. The ordered filenames are listed in `data/_list.json`. Keep each entry's JSON valid and preserve the fields used by the list (name, id, author, verifier, verification, percentToQualify, and records).
 
+## Record submissions and moderation
+
+The Submit page sends records to the Cloudflare Worker documented in `worker/SETUP.md`. Pending records are private to authorized moderators. The owner account `FriskYGMD` can manage additional GitHub moderators; moderators can accept or deny records. Accepted records are read by the public challenge list and leaderboard. Complete the Cloudflare setup and set `RECORDS_API_URL` before enabling submissions.
+
 ## Credits
 
 This project is based on the Geometry Dash Shitty List template. Preserve the original template credits in the website.
