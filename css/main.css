@@ -94,3 +94,14 @@ input[type="checkbox"] {
     cursor: pointer;
     margin: 0;
 }
+
+\n/* 101 Challenges responsive layout */\n
+@media (max-width: 900px) {
+    body { min-height: 100%; height: auto; }
+    header { height: auto; min-height: 4rem; padding: 0.75rem 1rem; flex-wrap: wrap; gap: 0.75rem; }
+    header .logo { justify-self: auto; }
+    header .nav { width: 100%; min-width: 0; }
+    main { height: auto; min-height: 0; flex: 1 0 auto; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; gap: 0; }
+    main > div { overflow: visible; }
+    .spinner { min-height: 50vh; }
+}
