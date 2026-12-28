@@ -68,15 +68,18 @@ async function handle(request, env) {
     await env.DB.prepare("INSERT INTO oauth_states(state, expires_at) VALUES(?, ?)").bind(state, Date.now() + 10 * 60 * 1000).run();
     const target = new URL("https://github.com/login/oauth/authorize");
     target.searchParams.set("client_id", env.GITHUB_CLIENT_ID);
-    target.searchParams.set("redirect_uri", env.WORKER_URL + "/auth/callback");
+    target.searchParams.set("redirect_uri", url.origin + "/auth/callback");
     target.searchParams.set("scope", "read:user");
     target.searchParams.set("state", state);
-    return redirect(target.toString());
+    const response = redirect(target.toString());
+    response.headers.append("Set-Cookie", `oauth_state=${state}; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=600`);
+    return response;
   }
 
   if (path === "/auth/callback" && request.method === "GET") {
     const state = url.searchParams.get("state") || "";
-    const saved = await env.DB.prepare("SELECT state FROM oauth_states WHERE state = ? AND expires_at > ?").bind(state, Date.now()).first();
+    const cookieState = (request.headers.get("Cookie") || "").split(";").map((part) => part.trim()).find((part) => part.startsWith("oauth_state="))?.slice("oauth_state=".length);
+    const saved = cookieState === state ? await env.DB.prepare("SELECT state FROM oauth_states WHERE state = ? AND expires_at > ?").bind(state, Date.now()).first() : null;
     await env.DB.prepare("DELETE FROM oauth_states WHERE state = ?").bind(state).run();
     if (!saved || !url.searchParams.get("code")) return new Response("Login expired. Return to 101 Challenges and try again.", { status: 400 });
     const exchange = await fetch("https://github.com/login/oauth/access_token", {
