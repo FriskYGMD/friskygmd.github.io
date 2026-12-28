@@ -1,11 +1,11 @@
-name = "101-challenges-moderation"
+name = "moderator-approval"
 main = "src/index.js"
 compatibility_date = "2026-12-28"
 
 [[d1_databases]]
 binding = "DB"
 database_name = "101-challenges-moderation"
-database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+database_id = "c3b1a7e9-c390-4711-9c31-717b233f61bb"
 
 [vars]
 SITE_URL = "https://friskygmd.github.io"
