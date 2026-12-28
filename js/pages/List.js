@@ -21,15 +21,15 @@ export default {
             <Spinner></Spinner>
         </main>
         <main v-else class="page-list">
-            <div class="list-container">
+            <div class="list-container">\n                <div class="list-tools">\n                    <h2>101 Challenges</h2>\n                    <p class="list-count">{{ filteredList.length }} of {{ list.length }} challenges</p>\n                    <input class="challenge-search" v-model="search" type="search" placeholder="Search challenges..." aria-label="Search challenges">\n                </div>
                 <table class="list" v-if="list">
-                    <tr v-for="([level, err], i) in list">
+                    <tr v-for="([entryIndex, [level, err]]) in filteredList">
                         <td class="rank">
-                            <p v-if="i + 1 <= 150" class="type-label-lg">#{{ i + 1 }}</p>
+                            <p v-if="entryIndex + 1 <= 150" class="type-label-lg">#{{ entryIndex + 1 }}</p>
                             <p v-else class="type-label-lg">Legacy</p>
                         </td>
-                        <td class="level" :class="{ 'active': selected == i, 'error': !level }">
-                            <button @click="selected = i">
+                        <td class="level" :class="{ 'active': selected == entryIndex, 'error': !level }">
+                            <button @click="selected = entryIndex">
                                 <span class="type-label-lg">{{ level?.name || \`Error (\${err}.json)\` }}</span>
                             </button>
                         </td>
