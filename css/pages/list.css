@@ -126,3 +126,17 @@
 .page-list .meta .editors li a:hover {
     text-decoration: underline;
 }
+
+\n/* 101 Challenges search and small-screen layout */\n
+.page-list .list-tools { display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1rem; }
+.page-list .list-tools h2 { font-size: 1.5rem; line-height: 1.2; }
+.page-list .list-count { opacity: 0.7; font-size: 0.85rem; }
+.page-list .challenge-search { box-sizing: border-box; width: 100%; min-height: 2.75rem; padding: 0.7rem 0.85rem; border: 1px solid #8886; border-radius: 0.6rem; background: var(--color-background); color: var(--color-on-background); font: inherit; }
+@media (max-width: 900px) {
+    .page-list .list-container, .page-list .level-container, .page-list .meta-container { padding: 1rem; }
+    .page-list .level-container .level { max-width: none; padding-right: 0; gap: 1.25rem; }
+    .page-list .meta-container { padding-top: 0; }
+    .page-list .level-container .level h1 { font-size: clamp(2rem, 8vw, 3.2rem); line-height: 1.1; overflow-wrap: anywhere; }
+    .page-list .level-container .level .stats { flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+    .page-list .level-container .level .video { width: 100%; }
+}
