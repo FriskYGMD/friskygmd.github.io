@@ -37,7 +37,9 @@ async function verify(token, secret) {
   const valid = await crypto.subtle.verify("HMAC", key, sigBytes, new TextEncoder().encode(body));
   if (!valid) return null;
   try {
-    const payload = JSON.parse(atob(body.replace(/-/g, "+").replace(/_/g, "/")));
+    const normalized = body.replace(/-/g, "+").replace(/_/g, "/");
+    const padded = normalized + "=".repeat((4 - normalized.length % 4) % 4);
+    const payload = JSON.parse(atob(padded));
     return payload.exp > Date.now() ? payload : null;
   } catch { return null; }
 }
@@ -93,6 +95,17 @@ async function handle(request, env) {
       headers: { "Authorization": "Bearer " + auth.access_token, "Accept": "application/vnd.github+json", "User-Agent": "101-Challenges" },
     });
     const profile = await profileResponse.json();
+    // The GitHub access token is only needed to identify the user; revoke it immediately.
+    await fetch("https://api.github.com/applications/" + encodeURIComponent(env.GITHUB_CLIENT_ID) + "/grant", {
+      method: "DELETE",
+      headers: {
+        "Authorization": "Basic " + btoa(env.GITHUB_CLIENT_ID + ":" + env.GITHUB_CLIENT_SECRET),
+        "Accept": "application/vnd.github+json",
+        "Content-Type": "application/json",
+        "User-Agent": "101-Challenges",
+      },
+      body: JSON.stringify({ access_token: auth.access_token }),
+    });
     const login = profile.login;
     if (!login) return new Response("Could not verify your GitHub account.", { status: 401 });
     const isOwner = login.toLowerCase() === env.OWNER_GITHUB_USERNAME.toLowerCase();
