@@ -1,0 +1,38 @@
+name: Moderation login diagnostic
+
+on:
+  push:
+    paths:
+      - ".github/workflows/moderation-login-diagnostic.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check-login-endpoint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check GitHub OAuth redirect
+        shell: bash
+        run: |
+          set -euo pipefail
+          headers="$(mktemp)"
+          body="$(mktemp)"
+          status="$(curl --silent --show-error --max-time 20 \
+            --dump-header "$headers" --output "$body" \
+            --write-out '%{http_code}' \
+            'https://moderator-approval.lincolnburgess41.workers.dev/auth/login')"
+          echo "Login endpoint HTTP status: $status"
+          location="$(awk 'BEGIN{IGNORECASE=1} /^location:/ {sub(/^[^:]*:[[:space:]]*/, ""); sub(/\r$/, ""); print}' "$headers" | tail -n 1)"
+          if [[ "$status" == "302" && "$location" == https://github.com/login/oauth/authorize* ]]; then
+            echo "PASS: Worker redirects to GitHub OAuth."
+          else
+            echo "FAIL: Worker did not produce the expected GitHub OAuth redirect."
+            echo "Response body:"
+            cat "$body"
+            echo
+            echo "Response headers:"
+            cat "$headers"
+            exit 1
+          fi
