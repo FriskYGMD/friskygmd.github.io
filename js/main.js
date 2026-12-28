@@ -1,4 +1,4 @@
-import routes from './routes.js?v=20261228-4';
+import routes from './routes.js?v=20261228-5';
 
 export const store = Vue.reactive({
     dark: JSON.parse(localStorage.getItem('dark')) || false,
@@ -17,5 +17,4 @@ const router = VueRouter.createRouter({
 });
 
 app.use(router);
-
 app.mount('#app');
