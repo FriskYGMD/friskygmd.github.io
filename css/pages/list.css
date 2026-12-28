@@ -127,7 +127,8 @@
     text-decoration: underline;
 }
 
-\n/* 101 Challenges search and small-screen layout */\n
+
+/* 101 Challenges search and small-screen layout */
 .page-list .list-tools { display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1rem; }
 .page-list .list-tools h2 { font-size: 1.5rem; line-height: 1.2; }
 .page-list .list-count { opacity: 0.7; font-size: 0.85rem; }
