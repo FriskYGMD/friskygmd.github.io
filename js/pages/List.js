@@ -21,7 +21,12 @@ export default {
             <Spinner></Spinner>
         </main>
         <main v-else class="page-list">
-            <div class="list-container">\n                <div class="list-tools">\n                    <h2>101 Challenges</h2>\n                    <p class="list-count">{{ filteredList.length }} of {{ list.length }} challenges</p>\n                    <input class="challenge-search" v-model="search" type="search" placeholder="Search challenges..." aria-label="Search challenges">\n                </div>
+            <div class="list-container">
+                <div class="list-tools">
+                    <h2>101 Challenges</h2>
+                    <p class="list-count">{{ filteredList.length }} of {{ list.length }} challenges</p>
+                    <input class="challenge-search" v-model="search" type="search" placeholder="Search challenges..." aria-label="Search challenges">
+                </div>\n                <div class="list-tools">\n                    <h2>101 Challenges</h2>\n                    <p class="list-count">{{ filteredList.length }} of {{ list.length }} challenges</p>\n                    <input class="challenge-search" v-model="search" type="search" placeholder="Search challenges..." aria-label="Search challenges">\n                </div>
                 <table class="list" v-if="list">
                     <tr v-for="([entryIndex, [level, err]]) in filteredList">
                         <td class="rank">
@@ -130,6 +135,7 @@ export default {
     data: () => ({
         list: [],
         editors: [],
+        search: "",
         loading: true,
         selected: 0,
         errors: [],
@@ -137,8 +143,12 @@ export default {
         store
     }),
     computed: {
+        filteredList() {
+            const query = this.search.trim().toLowerCase();
+            return this.list.map((entry, index) => [index, entry]).filter(([index, [level, err]]) => !query || (level?.name || err || "").toLowerCase().includes(query));
+        },
         level() {
-            return this.list[this.selected][0];
+            return this.list[this.selected]?.[0] || null;
         },
         video() {
             if (!this.level.showcase) {
