@@ -1,0 +1,12 @@
+name = "101-challenges-moderation"
+main = "src/index.js"
+compatibility_date = "2026-12-28"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "101-challenges-moderation"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+
+[vars]
+SITE_URL = "https://friskygmd.github.io"
+OWNER_GITHUB_USERNAME = "FriskYGMD"
