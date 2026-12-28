@@ -1,48 +1,25 @@
-# Welcome to the Geometry Dash Shitty List template!
+# 101 Challenges
 
-# FAQ
+A Geometry Dash challenge-list website built from TheShittyList template.
 
----
+## Project
 
-### Website FAQ
+The site keeps the original list, leaderboard, and roulette pages while being customized for **101 Challenges**.
 
-Can I use the Shitty List template?
+## Run locally
 
-- Sure. Credits to the shitty list are embedded onto this template so keep that in.
+Because this is a static website, you can serve the repository with any local static-file server. For example:
 
-The website isn't loading! What can I do?
+```bash
+python -m http.server 8000
+```
 
-- Since no webhost is perfect, downtime is expected. You can either wait till the
-  website is back online or you can do some behind the scene stuff and run it
-  locally.
+Then open http://localhost:8000.
 
----
+## Managing challenge entries
 
-### Usage FAQ
+Challenge entries are stored as JSON files in `data/`. The ordered filenames are listed in `data/_list.json`. Keep each entry's JSON valid and preserve the fields used by the list (name, id, author, verifier, verification, percentToQualify, and records).
 
-How do I add levels to the list?
+## Credits
 
-- Use one of the provided template json files and modify the details to fill in the details
-  accordingly. If there are any errors, the site will not load, or you will get a pop up
-  saying which level isn't loading.
-
-How do I add records to the list?
-
-- Again, use one of the given templates, and modify the details accordingly. For mobile
-  records, you can add the code `mobile: true` within the braces. Make sure there are no
-  excess or missing commas, or the website might not load properly.
-
-What are some common reasons for the website not loading?
-
-- The most common cause is missing commas and inverted commas, or extra commas at the end of
-  the last lines within list entries. A good way to find the error-causing lines can be found
-  by using `Inspect Element` and going to the `Console` tab.
-
----
-
-## More Coming Soon!
-
-## Repo Maintainers:
-
-- Prometheus
-- Emonadeo
+This project is based on the Geometry Dash Shitty List template. Preserve the original template credits in the website.
