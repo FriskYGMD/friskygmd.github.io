@@ -1,6 +1,5 @@
-// Set this to the deployed Cloudflare Worker URL after completing worker/SETUP.md.
-// Example: https://101-challenges-moderation.your-subdomain.workers.dev
-export const RECORDS_API_URL = '';
+// Cloudflare Worker moderation API.
+export const RECORDS_API_URL = 'https://moderator-approval.lincolnburgess41.workers.dev';
 
 export async function apiRequest(path, { token, ...options } = {}) {
     if (!RECORDS_API_URL) throw new Error('The moderation service has not been connected yet.');
