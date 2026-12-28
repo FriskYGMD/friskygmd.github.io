@@ -81,13 +81,22 @@ export default {
             this.moderators = data.moderators || [];
         },
         async decide(record, decision) {
+            let reason = '';
+            if (decision === 'denied') {
+                reason = window.prompt('Why is this record being rejected? Please give the player a clear reason (up to 300 characters).', '') || '';
+                reason = reason.trim();
+                if (!reason) {
+                    this.error = 'A rejection reason is required. The record was not rejected.';
+                    return;
+                }
+            }
             this.busy = true;
             this.error = '';
             this.message = '';
             try {
                 await this.api('/api/records/' + encodeURIComponent(record.id), {
                     method: 'POST',
-                    body: JSON.stringify({ decision }),
+                    body: JSON.stringify({ decision, reason }),
                 });
                 this.records = this.records.filter(item => item.id !== record.id);
                 this.message = 'Record ' + decision + '.';
@@ -142,7 +151,7 @@ export default {
                 </div>
                 <div v-else-if="!token" class="info-panel">
                     <h2>Staff sign-in</h2>
-                    <p>Only GitHub accounts authorized by the site owner can enter the moderator panel.</p>
+                    <p>Only GitHub accounts authorized by the site owner can enter the moderator panel. Your owner account cannot be removed or replaced by moderators.</p>
                     <button class="info-button" @click="login">Continue with GitHub</button>
                 </div>
                 <div v-else-if="me">
