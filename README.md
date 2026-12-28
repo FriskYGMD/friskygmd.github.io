@@ -16,6 +16,16 @@ python -m http.server 8000
 
 Then open http://localhost:8000.
 
+## Site sections
+
+- **List** — browse the current ranked challenges.
+- **Info** — project overview and live list statistics.
+- **Rules** — starter guidelines for fair play and proof.
+- **Submit** — checklist for suggesting a challenge.
+- **Leaderboard** and **Roulette** — existing template features.
+
+The layout adapts for phones, tablets, and desktop screens. The current list data remains the source of truth; no placeholder challenges are generated.
+
 ## Managing challenge entries
 
 Challenge entries are stored as JSON files in `data/`. The ordered filenames are listed in `data/_list.json`. Keep each entry's JSON valid and preserve the fields used by the list (name, id, author, verifier, verification, percentToQualify, and records).
