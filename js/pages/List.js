@@ -26,7 +26,7 @@ export default {
                     <h2>101 Challenges</h2>
                     <p class="list-count">{{ filteredList.length }} of {{ list.length }} challenges</p>
                     <input class="challenge-search" v-model="search" type="search" placeholder="Search challenges..." aria-label="Search challenges">
-                </div>\n                <div class="list-tools">\n                    <h2>101 Challenges</h2>\n                    <p class="list-count">{{ filteredList.length }} of {{ list.length }} challenges</p>\n                    <input class="challenge-search" v-model="search" type="search" placeholder="Search challenges..." aria-label="Search challenges">\n                </div>
+                </div>
                 <table class="list" v-if="list">
                     <tr v-for="([entryIndex, [level, err]]) in filteredList">
                         <td class="rank">
