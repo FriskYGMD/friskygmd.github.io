@@ -36,3 +36,5 @@ jobs:
             cat "$headers"
             exit 1
           fi
+
+# OAuth redirect fix verification run
