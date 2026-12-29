@@ -18,9 +18,6 @@ export default {
         signIn() {
             window.location.href = API + '/player/auth/google';
         },
-        signInGithub() {
-            window.location.href = API + '/player/auth/github';
-        },
         async api(path, options = {}) {
             const response = await fetch(API + path, {
                 ...options,
@@ -77,9 +74,8 @@ export default {
                 </div>
                 <div v-else class="info-panel">
                     <h2>Sign in to 101 Challenges</h2>
-                    <p>Use Google or GitHub to create a regular player account. This is separate from staff and moderator access. Signing in here never grants moderation permissions.</p>
+                    <p>Use your Google account to create a regular player account. This is separate from staff and moderator access. Signing in here never grants moderation permissions.</p>
                     <button class="info-button" @click="signIn">Continue with Google</button>
-                    <button class="info-button secondary" @click="signInGithub">Continue with GitHub</button>
                 </div>
             </section>
         </main>
