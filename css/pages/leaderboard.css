@@ -1,93 +1,75 @@
-.page-leaderboard-container {
-    display: block;
-}
+.page-leaderboard-container { display: block; }
 .page-leaderboard {
-    height: 100%;
+    min-height: 100%;
     display: grid;
-    grid-template-columns: minmax(24rem, 2fr) 3fr;
+    grid-template-columns: minmax(20rem, 1.15fr) minmax(0, 1fr);
     grid-template-rows: max-content 1fr;
-    column-gap: 2rem;
-    max-width: 80rem;
+    gap: 1.5rem;
+    max-width: 90rem;
     margin: 0 auto;
 }
-.page-leaderboard > div {
-    overflow-y: auto;
-}
-.page-leaderboard .error-container {
-    grid-row: 1;
-    grid-column: 1 / span 2;
-}
+.page-leaderboard > div,
+.page-leaderboard > section { min-width: 0; }
+.page-leaderboard .error-container { grid-column: 1 / -1; }
 .page-leaderboard .error-container .error {
     padding: 1rem;
-    background-color: var(--color-error);
+    background: var(--color-error);
     color: var(--color-on-error);
+    border-radius: .75rem;
 }
 .page-leaderboard .board-container,
-.page-leaderboard .player-container {
-    grid-row: 2;
-    padding-block: 2rem;
+.page-leaderboard .player-container { padding: 1.5rem 1rem; }
+.page-leaderboard .leaderboard-heading { margin-bottom: 1.5rem; }
+.page-leaderboard .leaderboard-heading h1 { font-size: clamp(2rem, 5vw, 3rem); margin: .35rem 0; }
+.page-leaderboard .eyebrow { opacity: .7; font-size: .75rem; font-weight: 800; letter-spacing: .12em; }
+.page-leaderboard .leaderboard-intro { opacity: .75; }
+.page-leaderboard .leaderboard-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin-bottom: 1rem; }
+.page-leaderboard .leaderboard-tabs button {
+    min-height: 2.8rem; border: 1px solid var(--color-outline, #8886); border-radius: .7rem;
+    background: var(--color-background); color: var(--color-on-background); font: inherit; font-weight: 700; cursor: pointer;
 }
-.page-leaderboard .board-container {
-    padding-inline: 1rem;
+.page-leaderboard .leaderboard-tabs button.active { background: var(--color-primary); color: var(--color-on-primary); border-color: transparent; }
+.page-leaderboard .leaderboard-search-label { display: block; font-size: .85rem; font-weight: 700; margin-bottom: .4rem; }
+.page-leaderboard .leaderboard-search {
+    box-sizing: border-box; width: 100%; min-height: 2.8rem; padding: .7rem .85rem;
+    border: 1px solid #8888; border-radius: .7rem; background: var(--color-background);
+    color: var(--color-on-background); font: inherit;
 }
-.page-leaderboard .board {
-    table-layout: auto;
-    display: block;
-    width: 100%;
-}
-.page-leaderboard .board .rank {
-    padding-block: 1rem;
-    text-align: end;
-}
-.page-leaderboard .board .total {
-    padding: 1rem;
-    text-align: end;
-}
-.page-leaderboard .board .user {
-    width: 100%;
-}
+.page-leaderboard .leaderboard-count { opacity: .65; font-size: .85rem; margin: .8rem 0; }
+.page-leaderboard .board-scroll { overflow-x: auto; }
+.page-leaderboard .board { display: table; width: 100%; table-layout: auto; }
+.page-leaderboard .board td { padding: .35rem 0; vertical-align: middle; }
+.page-leaderboard .board .rank { text-align: right; padding-right: .8rem; white-space: nowrap; }
+.page-leaderboard .board .total { text-align: right; padding: .6rem .8rem; white-space: nowrap; }
+.page-leaderboard .metric-label { display: block; font-size: .68rem; opacity: .6; }
+.page-leaderboard .board .user { width: 100%; }
 .page-leaderboard .board .user button {
-    background-color: var(--color-background);
-    color: var(--color-on-background);
-    border: none;
-    border-radius: 0.5rem;
-    padding: 1rem;
-    text-align: start;
-    word-break: normal;
-    overflow-wrap: anywhere;
+    width: 100%; text-align: left; padding: .85rem; border: 0; border-radius: .65rem;
+    background: var(--color-background); color: var(--color-on-background); font: inherit;
+    overflow-wrap: anywhere; cursor: pointer;
 }
-.page-leaderboard .board .user button:hover {
-    background-color: var(--color-background-hover);
-    color: var(--color-on-background-hover);
-    cursor: pointer;
-}
-.page-leaderboard .board .user.active button {
-    background-color: var(--color-primary);
-    color: var(--color-on-primary);
-}
-.page-leaderboard .player {
-    display: flex;
-    flex-direction: column;
-    gap: 2rem;
-    padding-right: 2rem;
-}
-.page-leaderboard .player .table {
-    table-layout: fixed;
-}
-.page-leaderboard .player .table tr td:not(:last-child) {
-    padding-right: 2rem;
-}
+.page-leaderboard .board .user button:hover { background: var(--color-background-hover); color: var(--color-on-background-hover); }
+.page-leaderboard .board .user.active button { background: var(--color-primary); color: var(--color-on-primary); }
+.page-leaderboard .empty-state { padding: 1.5rem; text-align: center; opacity: .7; }
+.page-leaderboard .player { display: flex; flex-direction: column; gap: 1.25rem; padding-right: .5rem; }
+.page-leaderboard .player h1 { font-size: clamp(1.8rem, 4vw, 2.5rem); overflow-wrap: anywhere; }
+.page-leaderboard .player h2 { margin-top: .5rem; }
+.page-leaderboard .player-stats { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+.page-leaderboard .player-stats > div { display: flex; flex-direction: column; gap: .2rem; padding: 1rem; border-radius: .8rem; background: var(--color-background-hover); }
+.page-leaderboard .player-stats strong { font-size: 1.35rem; }
+.page-leaderboard .player-stats span { font-size: .8rem; opacity: .7; }
+.page-leaderboard .player .table { width: 100%; table-layout: fixed; }
+.page-leaderboard .player .table tr td:not(:last-child) { padding-right: .8rem; }
 .page-leaderboard .player .table p,
-.page-leaderboard .player .table a {
-    padding-block: 1rem;
-}
+.page-leaderboard .player .table a { display: block; padding-block: .7rem; overflow-wrap: anywhere; }
 .page-leaderboard .player .table .rank p,
-.page-leaderboard .player .table .score p {
-    text-align: end;
-}
-.page-leaderboard .player .table .level {
-    width: 100%;
-}
-.page-leaderboard .player .table a:hover {
-    text-decoration: underline;
+.page-leaderboard .player .table .score p { text-align: right; white-space: nowrap; }
+.page-leaderboard .player .table .level { width: 100%; }
+.page-leaderboard .player .table a:hover { text-decoration: underline; }
+.page-leaderboard .empty-player { min-height: 15rem; justify-content: center; opacity: .75; }
+@media (max-width: 760px) {
+    .page-leaderboard { display: flex; flex-direction: column; gap: 0; }
+    .page-leaderboard .board-container { padding: 1.25rem 1rem .5rem; }
+    .page-leaderboard .player-container { padding: 1rem; }
+    .page-leaderboard .player { padding: 1rem 0; }
 }
