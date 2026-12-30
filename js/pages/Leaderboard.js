@@ -1,4 +1,4 @@
-import { fetchLeaderboard } from '../content.js';
+import { fetchLeaderboard } from '../content.js?v=20261230-1';
 import { localize } from '../util.js';
 
 import Spinner from '../components/Spinner.js';
