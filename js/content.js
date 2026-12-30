@@ -103,9 +103,13 @@ export async function fetchLeaderboard() {
             return;
         }
 
-        const verifier = Object.keys(scoreMap).find(
-            (u) => u.toLowerCase() === String(level.verifier || '').toLowerCase(),
-        ) || level.verifier;
+        // "Open Verification" is a status label, not a player username.
+        const verifierName = String(level.verifier || '').trim();
+        const verifier = /^open verification$/i.test(verifierName)
+            ? ''
+            : (Object.keys(scoreMap).find(
+                (u) => u.toLowerCase() === verifierName.toLowerCase(),
+            ) || verifierName);
         if (verifier) {
             scoreMap[verifier] ??= { verified: [], completed: [], progressed: [] };
             scoreMap[verifier].verified.push({
