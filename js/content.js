@@ -4,6 +4,7 @@ import { round, score } from './score.js';
  * Path to directory containing `_list.json` and all levels
  */
 const dir = '/data';
+const moderationApi = 'https://moderator-approval.lincolnburgess41.workers.dev';
 
 export async function fetchList() {
     const listResult = await fetch(`${dir}/_list.json`);
@@ -18,7 +19,7 @@ export async function fetchList() {
                         {
                             ...level,
                             path,
-                            records: level.records.sort(
+                            records: (level.records || []).sort(
                                 (a, b) => b.percent - a.percent,
                             ),
                         },
@@ -31,7 +32,7 @@ export async function fetchList() {
             }),
         );
     } catch {
-        console.error(`Failed to load list.`);
+        console.error('Failed to load list.');
         return null;
     }
 }
@@ -39,53 +40,90 @@ export async function fetchList() {
 export async function fetchEditors() {
     try {
         const editorsResults = await fetch(`${dir}/_editors.json`);
-        const editors = await editorsResults.json();
-        return editors;
+        return await editorsResults.json();
     } catch {
         return null;
     }
 }
 
+async function fetchApprovedRecords() {
+    const response = await fetch(`${moderationApi}/api/approved`);
+    if (!response.ok) throw new Error('Approved player records could not be loaded.');
+    const data = await response.json();
+    return Array.isArray(data.records) ? data.records : [];
+}
+
+function mergeApprovedRecords(list, approvedRecords) {
+    const levelsById = new Map();
+    list.forEach(([level]) => {
+        if (level) levelsById.set(String(level.id), level);
+    });
+
+    approvedRecords.forEach((record) => {
+        const level = levelsById.get(String(record.level_id));
+        if (!level || !record.player || !Number.isFinite(Number(record.percent))) return;
+
+        const incoming = {
+            user: String(record.player).trim(),
+            percent: Number(record.percent),
+            link: record.evidence_url,
+            hz: Number(record.hz) || 60,
+            mobile: !!record.mobile,
+        };
+        const existingIndex = level.records.findIndex(
+            (item) => String(item.user).toLowerCase() === incoming.user.toLowerCase(),
+        );
+
+        if (existingIndex === -1) {
+            level.records.push(incoming);
+        } else if (incoming.percent > Number(level.records[existingIndex].percent)) {
+            level.records.splice(existingIndex, 1, incoming);
+        }
+        level.records.sort((a, b) => Number(b.percent) - Number(a.percent));
+    });
+}
+
 export async function fetchLeaderboard() {
     const list = await fetchList();
+    const errs = [];
+    if (!list) return [[], ['challenge list']];
+
+    try {
+        const approvedRecords = await fetchApprovedRecords();
+        mergeApprovedRecords(list, approvedRecords);
+    } catch (error) {
+        console.error(error);
+        errs.push('approved player records');
+    }
 
     const scoreMap = {};
-    const errs = [];
     list.forEach(([level, err], rank) => {
-        if (err) {
-            errs.push(err);
+        if (err || !level) {
+            if (err) errs.push(err);
             return;
         }
 
-        // Verification
         const verifier = Object.keys(scoreMap).find(
-            (u) => u.toLowerCase() === level.verifier.toLowerCase(),
+            (u) => u.toLowerCase() === String(level.verifier || '').toLowerCase(),
         ) || level.verifier;
-        scoreMap[verifier] ??= {
-            verified: [],
-            completed: [],
-            progressed: [],
-        };
-        const { verified } = scoreMap[verifier];
-        verified.push({
-            rank: rank + 1,
-            level: level.name,
-            score: score(rank + 1, 100, level.percentToQualify),
-            link: level.verification,
-        });
+        if (verifier) {
+            scoreMap[verifier] ??= { verified: [], completed: [], progressed: [] };
+            scoreMap[verifier].verified.push({
+                rank: rank + 1,
+                level: level.name,
+                score: score(rank + 1, 100, level.percentToQualify),
+                link: level.verification,
+            });
+        }
 
-        // Records
         level.records.forEach((record) => {
             const user = Object.keys(scoreMap).find(
-                (u) => u.toLowerCase() === record.user.toLowerCase(),
+                (u) => u.toLowerCase() === String(record.user).toLowerCase(),
             ) || record.user;
-            scoreMap[user] ??= {
-                verified: [],
-                completed: [],
-                progressed: [],
-            };
+            if (!user) return;
+            scoreMap[user] ??= { verified: [], completed: [], progressed: [] };
             const { completed, progressed } = scoreMap[user];
-            if (record.percent === 100) {
+            if (Number(record.percent) === 100) {
                 completed.push({
                     rank: rank + 1,
                     level: level.name,
@@ -98,14 +136,13 @@ export async function fetchLeaderboard() {
             progressed.push({
                 rank: rank + 1,
                 level: level.name,
-                percent: record.percent,
-                score: score(rank + 1, record.percent, level.percentToQualify),
+                percent: Number(record.percent),
+                score: score(rank + 1, Number(record.percent), level.percentToQualify),
                 link: record.link,
             });
         });
     });
 
-    // Wrap in extra Object containing the user and total score
     const res = Object.entries(scoreMap).map(([user, scores]) => {
         const { verified, completed, progressed } = scores;
         const total = [verified, completed, progressed]
@@ -115,10 +152,10 @@ export async function fetchLeaderboard() {
         return {
             user,
             total: round(total),
+            completions: verified.length + completed.length,
             ...scores,
         };
     });
 
-    // Sort by total score
     return [res.sort((a, b) => b.total - a.total), errs];
 }
