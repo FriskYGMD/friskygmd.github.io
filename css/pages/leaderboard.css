@@ -73,3 +73,42 @@
     .page-leaderboard .player-container { padding: 1rem; }
     .page-leaderboard .player { padding: 1rem 0; }
 }
+
+@media (max-width: 760px) {
+    .page-leaderboard .player .table,
+    .page-leaderboard .player .table tbody {
+        display: block;
+        width: 100%;
+    }
+    .page-leaderboard .player .table tr {
+        display: grid;
+        grid-template-columns: 2.75rem minmax(0, 1fr) max-content;
+        align-items: center;
+        gap: .55rem;
+        width: 100%;
+        padding: .65rem 0;
+        border-bottom: 1px solid var(--color-outline, #8884);
+    }
+    .page-leaderboard .player .table tr td {
+        display: block;
+        min-width: 0;
+        padding: 0 !important;
+    }
+    .page-leaderboard .player .table .rank p {
+        text-align: left;
+        white-space: nowrap;
+        font-size: .85rem;
+    }
+    .page-leaderboard .player .table .level a {
+        padding: .35rem 0;
+        font-size: .9rem;
+        line-height: 1.35;
+        overflow-wrap: anywhere;
+        word-break: normal;
+    }
+    .page-leaderboard .player .table .score p {
+        text-align: right;
+        white-space: nowrap;
+        font-size: .9rem;
+    }
+}
